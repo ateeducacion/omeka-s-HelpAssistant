@@ -74,8 +74,8 @@ Core targets (run `make help` for the full list):
 
 ## Requirements
 
-- Omeka S 3.x or 4.x (see `config/module.ini`)
-- PHP 7.4+ for development
+- Omeka S 4.x (see `config/module.ini`)
+- PHP 8.2+ for development
 - Docker Desktop 4+ and Make if you use the provided stack
 
 ## License
