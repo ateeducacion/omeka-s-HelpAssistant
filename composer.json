@@ -27,10 +27,8 @@
         "allow-plugins": {
             "omeka/composer-addon-installer": true
         },
-        "platform-check": false,
         "platform": {
-            "php": "8.2",
-            "ext-intl": "1.0.0"
+            "php": "8.2"
         }
     },
     "minimum-stability": "dev",
