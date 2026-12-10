@@ -9,34 +9,33 @@
             "email": "ate.educacion@gobiernodecanarias.org"
         }
     ],
-    "homepage": "https://github.com/ateeducacion/omeka-s-ModuleTemplate",
+    "homepage": "https://github.com/ateeducacion/omeka-s-HelpAssistant",
     "support": {
-        "issues": "https://github.com/ateeducacion/omeka-s-ModuleTemplate/issues"
+        "issues": "https://github.com/ateeducacion/omeka-s-HelpAssistant/issues"
     },
     "keywords": [
         "Omeka S",
         "module",
-        "3D",
-        "three.js",
-        "model-viewer"
+        "help",
+        "tours",
+        "intro.js"
     ],
     "require": {
-        "php": "^8.0"
+        "php": "^8.3"
     },
     "config": {
         "allow-plugins": {
             "omeka/composer-addon-installer": true
         },
-        "platform-check": false,
         "platform": {
-            "ext-intl": "1.0.0"
+            "php": "8.3"
         }
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
     "require-dev": {
-        "squizlabs/php_codesniffer": "^3.13 || ^4.0",
-        "phpunit/phpunit": "*",
+        "squizlabs/php_codesniffer": "^4.0",
+        "phpunit/phpunit": "^11.5",
         "zerocrates/extract-tagged-strings": "dev-master",
         "laminas/laminas-form": "^3.4",
         "laminas/laminas-eventmanager": "^3.5",

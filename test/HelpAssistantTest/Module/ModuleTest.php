@@ -14,7 +14,6 @@ class ModuleTest extends TestCase
     private function invokePrivateMethod(object $object, string $method, array $args = [])
     {
         $ref = new \ReflectionMethod($object, $method);
-        $ref->setAccessible(true);
 
         return $ref->invokeArgs($object, $args);
     }
