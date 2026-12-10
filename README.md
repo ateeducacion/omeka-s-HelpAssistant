@@ -75,7 +75,7 @@ Core targets (run `make help` for the full list):
 ## Requirements
 
 - Omeka S 4.x (see `config/module.ini`)
-- PHP 8.2+ for development
+- PHP 8.3+ for development
 - Docker Desktop 4+ and Make if you use the provided stack
 
 > Omeka S checks `omeka_version_constraint` when it discovers a module, but it does

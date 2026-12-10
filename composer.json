@@ -21,14 +21,14 @@
         "intro.js"
     ],
     "require": {
-        "php": "^8.2"
+        "php": "^8.3"
     },
     "config": {
         "allow-plugins": {
             "omeka/composer-addon-installer": true
         },
         "platform": {
-            "php": "8.2"
+            "php": "8.3"
         }
     },
     "minimum-stability": "dev",
