@@ -61,7 +61,11 @@ Common fields: `steps` (array), `element` (CSS selector, optional for intro-only
 
 ## Development and Makefile
 
-The repo ships with a Docker Compose stack (`erseco/alpine-omeka-s:4.2` + MariaDB, configured from `blueprint.json`) and a Makefile to drive it. Port 8080 is exposed by default.
+The repo ships with a Docker Compose stack (`erseco/alpine-omeka-s:4.2`) and a Makefile to drive it. Port 8080 is exposed by default; log in as `admin@example.com` / `password`.
+
+The stack stores the data in a SQLite file in the `omekas_data` volume, so there is no database service. SQLite support is experimental and for development only.
+`blueprint.json` is the same file as the Omeka S Playground: on the first start it installs Omeka S from its `install` block (title, locale, timezone, administrator), and on every start it applies the rest (users, this module, the demo site, three sample items with an image each; existing items, matched by title, are not created again).
+To start again from scratch, run `make clean`.
 
 Core targets (run `make help` for the full list):
 - `make up` / `make upd` — start the stack in foreground/background; browse http://localhost:8080
