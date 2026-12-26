@@ -1,0 +1,5 @@
+{
+    "Item:add": "add-item.json",
+    "Item:browse": "browse-item.json",
+    "Item:edit": "edit-item.json"
+}

@@ -96,9 +96,23 @@ class ConfigurationWorkflowTest extends TestCase
         $this->assertSame('admin/help-assistant/tours', $controller->toursAction()->getTemplate());
         $tours = $controller->toursMapAction()->getVariable('tours');
         $this->assertSame(['steps' => [['intro' => 'Custom']]], $tours['Item:browse']);
-        $this->assertCount(1, $tours);
-        $this->assertArrayNotHasKey('Item:edit', $tours);
+        $this->assertNotEmpty($tours['Item:edit']['steps'], 'Invalid custom JSON keeps the bundled tour');
+        $this->assertArrayNotHasKey(':browse', $tours);
     }
+
+    public function testEveryBundledTourIsServed(): void
+    {
+        $settings = $this->createMock(Settings::class);
+        $settings->method('get')->willReturn([]);
+        $tours = $this->controller($this->services($settings))->toursMapAction()->getVariable('tours');
+        $this->assertSame(['Item:add', 'Item:browse', 'Item:edit'], array_keys($tours));
+        $files = glob(dirname(__DIR__, 3) . '/asset/tours/*-item.json');
+        $this->assertCount(count($files), $tours);
+        foreach ($tours as $tour) {
+            $this->assertNotEmpty($tour['steps']);
+        }
+    }
+
     public function testTourEndpointLoadsReadableStaticFilesAndIgnoresInvalidEntries(): void
     {
         $directory = dirname(__DIR__, 3) . '/asset/tours';
