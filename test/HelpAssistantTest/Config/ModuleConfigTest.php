@@ -35,4 +35,12 @@ class ModuleConfigTest extends TestCase
         $this->assertSame('/help-assistant', $routes['help-assistant']['options']['route']);
         $this->assertSame('tours-map', $routes['help-assistant-tours-map']['options']['defaults']['action']);
     }
+
+    public function testJsonModelsAreRenderedAsJson(): void
+    {
+        $config = require dirname(__DIR__, 3) . '/config/module.config.php';
+
+        // Without it, tours-map looks for a template and answers with an error 500.
+        $this->assertContains('ViewJsonStrategy', $config['view_manager']['strategies'] ?? []);
+    }
 }

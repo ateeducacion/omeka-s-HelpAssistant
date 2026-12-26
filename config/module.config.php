@@ -28,6 +28,10 @@ return [
         'template_path_stack' => [
             dirname(__DIR__) . '/view',
         ],
+        // Omeka S only renders its own API as JSON: tours-map needs this one.
+        'strategies' => [
+            'ViewJsonStrategy',
+        ],
     ],
     'router' => [
 
